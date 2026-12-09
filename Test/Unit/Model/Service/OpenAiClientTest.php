@@ -26,6 +26,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use WebtechSolutions\AiCore\Helper\Config;
+use WebtechSolutions\AiCore\Model\AiLogRepository;
 use WebtechSolutions\AiCore\Model\Sanitizer;
 use WebtechSolutions\AiCore\Model\Service\OpenAiClient;
 
@@ -36,6 +37,7 @@ class OpenAiClientTest extends TestCase
     private Config&MockObject       $config;
     private Sanitizer&MockObject    $sanitizer;
     private LoggerInterface&MockObject $logger;
+    private AiLogRepository&MockObject $aiLogRepository;
     private OpenAiClient            $client;
 
     protected function setUp(): void
@@ -45,6 +47,7 @@ class OpenAiClientTest extends TestCase
         $this->config      = $this->createMock(Config::class);
         $this->sanitizer   = $this->createMock(Sanitizer::class);
         $this->logger      = $this->createMock(LoggerInterface::class);
+        $this->aiLogRepository = $this->createMock(AiLogRepository::class);
 
         $this->curlFactory->method('create')->willReturn($this->curl);
 
@@ -52,14 +55,15 @@ class OpenAiClientTest extends TestCase
             $this->curlFactory,
             $this->config,
             $this->sanitizer,
-            $this->logger
+            $this->logger,
+            $this->aiLogRepository
         );
     }
 
     private function configureEnabledDefaults(): void
     {
         $this->config->method('isEnabled')->willReturn(true);
-        $this->config->method('getApiKey')->willReturn('sk-test');
+        $this->config->method('getLegacyApiKey')->willReturn('sk-test');
         $this->config->method('getOrganizationId')->willReturn('');
         $this->config->method('getDefaultModel')->willReturn('gpt-4o-mini');
         $this->config->method('getApiEndpoint')->willReturn('https://api.openai.com/v1/chat/completions');

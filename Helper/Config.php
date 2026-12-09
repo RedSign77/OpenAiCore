@@ -32,10 +32,14 @@ class Config extends AbstractHelper
     private const XML_PATH_MODEL            = 'aicore/general/model';
     private const XML_PATH_API_ENDPOINT     = 'aicore/general/api_endpoint';
     private const XML_PATH_TIMEOUT          = 'aicore/general/timeout';
+    private const XML_PATH_GATEWAY_URL      = 'aicore/general/gateway_url';
+    // Legacy OpenAI key: no admin field any more, used only by the not yet migrated modules (removed in phase 5).
+    private const XML_PATH_LEGACY_API_KEY   = 'aicore/legacy/openai_api_key';
     private const XML_PATH_LOGGING_ENABLED  = 'aicore/logging/logging_enabled';
 
     private const DEFAULT_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
-    private const DEFAULT_TIMEOUT  = 60;
+    private const DEFAULT_TIMEOUT  = 25;
+    private const DEFAULT_GATEWAY_URL = 'https://api.webtech-solutions.hu';
 
     public function __construct(
         Context $context,
@@ -50,11 +54,28 @@ class Config extends AbstractHelper
     }
 
     /**
-     * Returns the decrypted OpenAI API key.
+     * Returns the decrypted gateway API key.
      */
     public function getApiKey(): string
     {
         $raw = (string)$this->scopeConfig->getValue(self::XML_PATH_API_KEY);
+
+        return $raw !== '' ? $this->encryptor->decrypt($raw) : '';
+    }
+
+    public function getGatewayUrl(): string
+    {
+        $value = rtrim(trim((string)$this->scopeConfig->getValue(self::XML_PATH_GATEWAY_URL)), '/');
+
+        return $value !== '' ? $value : self::DEFAULT_GATEWAY_URL;
+    }
+
+    /**
+     * @deprecated Legacy direct-OpenAI key for modules not yet moved to the gateway; never the gateway key.
+     */
+    public function getLegacyApiKey(): string
+    {
+        $raw = (string)$this->scopeConfig->getValue(self::XML_PATH_LEGACY_API_KEY);
 
         return $raw !== '' ? $this->encryptor->decrypt($raw) : '';
     }

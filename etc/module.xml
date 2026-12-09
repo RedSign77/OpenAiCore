@@ -5,6 +5,7 @@
         <sequence>
             <module name="Magento_Backend"/>
             <module name="Magento_Config"/>
+            <module name="WebtechSolutions_AiAsyncProcessor"/>
         </sequence>
     </module>
 </config>

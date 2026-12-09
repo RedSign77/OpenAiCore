@@ -1,0 +1,25 @@
+<?php
+/** @var \WebtechSolutions\AiCore\Block\Adminhtml\Config\TestConnectionButton $block */
+declare(strict_types=1);
+?>
+<button type="button" id="aicore-test-connection" class="action-default scalable" style="margin-top:4px">
+    <?= $block->escapeHtml(__('Test Connection')) ?>
+</button>
+<p id="aicore-test-connection-result" style="margin-top:8px;white-space:pre-line"></p>
+<script>
+    require(['jquery'], function ($) {
+        $('#aicore-test-connection').on('click', function () {
+            var result = $('#aicore-test-connection-result').text(<?= /* @noEscape */ json_encode((string)__('Testing…')) ?>);
+            $.ajax({
+                url: <?= /* @noEscape */ json_encode($block->getTestUrl()) ?>,
+                type: 'POST',
+                dataType: 'json',
+                data: {form_key: window.FORM_KEY}
+            }).done(function (response) {
+                result.css('color', response.success ? '#1a7f37' : '#b42318').text(response.message);
+            }).fail(function () {
+                result.css('color', '#b42318').text(<?= /* @noEscape */ json_encode((string)__('The request failed.')) ?>);
+            });
+        });
+    });
+</script>
