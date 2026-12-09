@@ -78,7 +78,7 @@ class OpenAiClient implements AiClientInterface
         // 4. HTTP request
         $client = $this->curlFactory->create();
         $client->addHeader('Content-Type', 'application/json');
-        $client->addHeader('Authorization', 'Bearer ' . $this->config->getApiKey());
+        $client->addHeader('Authorization', 'Bearer ' . $this->config->getLegacyApiKey());
 
         $orgId = $this->config->getOrganizationId();
         if ($orgId !== '') {

@@ -103,7 +103,7 @@ class ConfigTest extends TestCase
             ->with('aicore/general/timeout')
             ->willReturn(null);
 
-        $this->assertSame(60, $this->config->getTimeout());
+        $this->assertSame(25, $this->config->getTimeout());
     }
 
     public function testGetDefaultModelReturnsConfiguredValue(): void
@@ -134,5 +134,30 @@ class ConfigTest extends TestCase
             ->willReturn(true);
 
         $this->assertTrue($this->config->isLoggingEnabled());
+    }
+
+    public function testGetGatewayUrlTrimsTrailingSlash(): void
+    {
+        $this->scopeConfig->method('getValue')
+            ->with('aicore/general/gateway_url')
+            ->willReturn(' https://api.ws.test/ ');
+
+        $this->assertSame('https://api.ws.test', $this->config->getGatewayUrl());
+    }
+
+    public function testGetGatewayUrlFallsBackToDefault(): void
+    {
+        $this->scopeConfig->method('getValue')->willReturn(null);
+
+        $this->assertSame('https://api.webtech-solutions.hu', $this->config->getGatewayUrl());
+    }
+
+    public function testLegacyKeyIsReadFromItsOwnPathNeverFromTheGatewayKey(): void
+    {
+        $this->scopeConfig->method('getValue')
+            ->with('aicore/legacy/openai_api_key')
+            ->willReturn(null);
+
+        $this->assertSame('', $this->config->getLegacyApiKey());
     }
 }

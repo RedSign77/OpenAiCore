@@ -1,5 +1,13 @@
 # Changelog — WebtechSolutions_AiCore
 
+## 2026-12-09
+
+- AI Central Settings now connects to the Webtech Solutions AI gateway: enter the gateway URL and the API key of your subscription instead of an OpenAI key, and check the subscription, remaining credits and available tasks with the new "Test Connection" button
+- Removed the OpenAI organization, model, model-sync and endpoint settings; the old OpenAI key is cleared on upgrade
+- The AI log now records only the task, result status and request ID of each gateway call, no request content
+- Administrators get a notification when the credit quota is exhausted, the subscription is inactive, the API key is rejected or the store domain is not registered (at most once an hour per problem)
+- Modules that have not yet been moved to the gateway cannot reach OpenAI directly any more until they are updated
+
 ## 2026-07-27
 
 - Cleaned up duplicated AI model sync logic between AI Core and AI Monitor: the default-model dropdown now reads from the single shared model-sync source instead of a second copy; the "Sync AI Models Now" button, the row-level "View" action, and the estimated-cost grid column now share one implementation across both modules instead of two nearly-identical copies

@@ -41,7 +41,7 @@ class ModelSync
      */
     public function sync(): ?array
     {
-        $apiKey = $this->aiCoreConfig->getApiKey();
+        $apiKey = $this->aiCoreConfig->getLegacyApiKey();
 
         if (empty($apiKey)) {
             $this->logger->warning('AiCore ModelSync: API key not configured, skipping model sync.');
