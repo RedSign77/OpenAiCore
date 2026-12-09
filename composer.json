@@ -2,7 +2,7 @@
     "name": "webtechsolutions/module-ai-core",
     "description": "Client of the Webtech Solutions AI gateway, shared by the AI modules for Magento 2",
     "type": "magento2-module",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "license": [
         "proprietary"
     ],

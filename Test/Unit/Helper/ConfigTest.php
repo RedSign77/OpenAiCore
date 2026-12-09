@@ -106,27 +106,6 @@ class ConfigTest extends TestCase
         $this->assertSame(25, $this->config->getTimeout());
     }
 
-    public function testGetDefaultModelReturnsConfiguredValue(): void
-    {
-        $this->scopeConfig->method('getValue')
-            ->with('aicore/general/model')
-            ->willReturn('gpt-4o');
-
-        $this->assertSame('gpt-4o', $this->config->getDefaultModel());
-    }
-
-    public function testGetApiEndpointFallsBackToDefault(): void
-    {
-        $this->scopeConfig->method('getValue')
-            ->with('aicore/general/api_endpoint')
-            ->willReturn('');
-
-        $this->assertSame(
-            'https://api.openai.com/v1/chat/completions',
-            $this->config->getApiEndpoint()
-        );
-    }
-
     public function testIsLoggingEnabledReturnsFlag(): void
     {
         $this->scopeConfig->method('isSetFlag')
@@ -150,14 +129,5 @@ class ConfigTest extends TestCase
         $this->scopeConfig->method('getValue')->willReturn(null);
 
         $this->assertSame('https://api.webtech-solutions.hu', $this->config->getGatewayUrl());
-    }
-
-    public function testLegacyKeyIsReadFromItsOwnPathNeverFromTheGatewayKey(): void
-    {
-        $this->scopeConfig->method('getValue')
-            ->with('aicore/legacy/openai_api_key')
-            ->willReturn(null);
-
-        $this->assertSame('', $this->config->getLegacyApiKey());
     }
 }

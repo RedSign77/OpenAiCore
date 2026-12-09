@@ -1,5 +1,9 @@
 # Changelog — WebtechSolutions_AiCore
 
+## 2026-12-09 — 3.0.0
+
+- Removed the direct OpenAI client and the model synchronisation: every AI module now talks to the Webtech Solutions AI gateway. Extensions that used the old client directly need to use the gateway client instead.
+
 ## 2026-12-09
 
 - AI Central Settings now connects to the Webtech Solutions AI gateway: enter the gateway URL and the API key of your subscription instead of an OpenAI key, and check the subscription, remaining credits and available tasks with the new "Test Connection" button
